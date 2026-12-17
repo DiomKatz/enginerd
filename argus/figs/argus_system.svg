@@ -10,10 +10,10 @@
   </defs>
   <rect width="1000" height="440" fill="#ffffff"/>
 
-  <!-- Chest pod -->
+  <!-- Wearable sensing -->
   <rect x="20" y="60" width="250" height="300" rx="16" fill="#fafafa" stroke="#9C27B0" stroke-width="2"/>
-  <text x="145" y="92" text-anchor="middle" font-size="20" font-weight="700" fill="#4a148c">Chest pod</text>
-  <text x="145" y="114" text-anchor="middle" font-size="13" fill="#666">worn on the chest, looks ahead</text>
+  <text x="145" y="92" text-anchor="middle" font-size="20" font-weight="700" fill="#4a148c">Wearable sensing</text>
+  <text x="145" y="114" text-anchor="middle" font-size="13" fill="#666">sees and hears what is ahead</text>
   <g font-size="15" fill="#333">
     <rect x="40" y="132" width="210" height="44" rx="8" fill="#fff" stroke="#ce93d8"/>
     <text x="145" y="159" text-anchor="middle">📷  Camera</text>
@@ -25,9 +25,9 @@
     <text x="145" y="315" text-anchor="middle">🧭  Motion &amp; GPS</text>
   </g>
 
-  <!-- Belt unit -->
+  <!-- Onboard compute -->
   <rect x="360" y="40" width="290" height="340" rx="16" fill="url(#belt)" stroke="#9C27B0" stroke-width="2.5"/>
-  <text x="505" y="72" text-anchor="middle" font-size="20" font-weight="700" fill="#4a148c">Belt unit</text>
+  <text x="505" y="72" text-anchor="middle" font-size="20" font-weight="700" fill="#4a148c">Onboard compute</text>
   <text x="505" y="94" text-anchor="middle" font-size="13" fill="#555">small computer + AI accelerator</text>
   <g font-size="15" fill="#333">
     <rect x="380" y="112" width="250" height="56" rx="8" fill="#fff" stroke="#ba68c8"/>
@@ -73,5 +73,5 @@
     <text x="694" y="326" text-anchor="middle">buttons</text>
   </g>
 
-  <text x="20" y="420" font-size="13" fill="#888">Everything time-critical runs on the belt unit; the cloud is used for conversation.</text>
+  <text x="20" y="420" font-size="13" fill="#888">Everything time-critical runs onboard; the cloud is used for conversation.</text>
 </svg>
