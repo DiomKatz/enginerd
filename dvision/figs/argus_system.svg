@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Argus system overview</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6a1b9a"/>
+    </marker>
+    <linearGradient id="belt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3e5f5"/><stop offset="1" stop-color="#e1bee7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="470" fill="#ffffff"/>
+
+  <!-- Chest pod -->
+  <rect x="20" y="60" width="250" height="300" rx="16" fill="#fafafa" stroke="#9C27B0" stroke-width="2"/>
+  <text x="145" y="92" text-anchor="middle" font-size="20" font-weight="700" fill="#4a148c">Chest pod</text>
+  <text x="145" y="114" text-anchor="middle" font-size="13" fill="#666">worn on the chest, looks ahead</text>
+  <g font-size="15" fill="#333">
+    <rect x="40" y="132" width="210" height="44" rx="8" fill="#fff" stroke="#ce93d8"/>
+    <text x="145" y="159" text-anchor="middle">📷  Camera</text>
+    <rect x="40" y="184" width="210" height="44" rx="8" fill="#fff" stroke="#ce93d8"/>
+    <text x="145" y="211" text-anchor="middle">🎙  Microphone</text>
+    <rect x="40" y="236" width="210" height="44" rx="8" fill="#fff" stroke="#ce93d8" stroke-dasharray="5 4"/>
+    <text x="145" y="263" text-anchor="middle">📏  Depth sensors</text>
+    <rect x="40" y="288" width="210" height="44" rx="8" fill="#fff" stroke="#ce93d8" stroke-dasharray="5 4"/>
+    <text x="145" y="315" text-anchor="middle">🧭  Motion &amp; GPS</text>
+  </g>
+
+  <!-- Belt unit -->
+  <rect x="360" y="40" width="290" height="340" rx="16" fill="url(#belt)" stroke="#9C27B0" stroke-width="2.5"/>
+  <text x="505" y="72" text-anchor="middle" font-size="20" font-weight="700" fill="#4a148c">Belt unit</text>
+  <text x="505" y="94" text-anchor="middle" font-size="13" fill="#555">small computer + AI accelerator</text>
+  <g font-size="15" fill="#333">
+    <rect x="380" y="112" width="250" height="56" rx="8" fill="#fff" stroke="#ba68c8"/>
+    <text x="505" y="136" text-anchor="middle" font-weight="600">Sees</text>
+    <text x="505" y="156" text-anchor="middle" font-size="13" fill="#666">objects, people, familiar faces</text>
+    <rect x="380" y="178" width="250" height="56" rx="8" fill="#fff" stroke="#ba68c8"/>
+    <text x="505" y="202" text-anchor="middle" font-weight="600">Watches</text>
+    <text x="505" y="222" text-anchor="middle" font-size="13" fill="#666">who arrives, what approaches</text>
+    <rect x="380" y="244" width="250" height="56" rx="8" fill="#fff" stroke="#ba68c8"/>
+    <text x="505" y="268" text-anchor="middle" font-weight="600">Talks</text>
+    <text x="505" y="288" text-anchor="middle" font-size="13" fill="#666">listens, answers, reads aloud</text>
+    <rect x="380" y="310" width="250" height="52" rx="8" fill="#fff" stroke="#ba68c8"/>
+    <text x="505" y="333" text-anchor="middle" font-weight="600">Remembers</text>
+    <text x="505" y="351" text-anchor="middle" font-size="13" fill="#666">faces and facts, kept on the device</text>
+  </g>
+
+  <!-- Cloud -->
+  <rect x="740" y="30" width="240" height="120" rx="60" fill="#ede7f6" stroke="#7e57c2" stroke-width="2"/>
+  <text x="860" y="78" text-anchor="middle" font-size="19" font-weight="700" fill="#4527a0">☁  Cloud AI</text>
+  <text x="860" y="102" text-anchor="middle" font-size="13" fill="#555">speech understanding,</text>
+  <text x="860" y="120" text-anchor="middle" font-size="13" fill="#555">conversation, photo questions</text>
+
+  <!-- Wearer outputs / inputs -->
+  <rect x="740" y="200" width="240" height="70" rx="12" fill="#fff" stroke="#9C27B0" stroke-width="2"/>
+  <text x="860" y="230" text-anchor="middle" font-size="16" font-weight="600" fill="#333">🎧  Open-ear headset</text>
+  <text x="860" y="252" text-anchor="middle" font-size="13" fill="#666">a calm voice, short sounds</text>
+  <rect x="740" y="300" width="240" height="70" rx="12" fill="#fff" stroke="#9C27B0" stroke-width="2"/>
+  <text x="860" y="330" text-anchor="middle" font-size="16" font-weight="600" fill="#333">🔘  Pocket remote</text>
+  <text x="860" y="352" text-anchor="middle" font-size="13" fill="#666">a few buttons, by touch</text>
+
+  <!-- Arrows -->
+  <g stroke="#6a1b9a" stroke-width="2.5" fill="none">
+    <line x1="272" y1="210" x2="356" y2="210" marker-end="url(#a)"/>
+    <path d="M652 120 C 690 120, 700 95, 736 92" marker-end="url(#a)" marker-start="url(#a)"/>
+    <line x1="652" y1="235" x2="736" y2="235" marker-end="url(#a)"/>
+    <line x1="736" y1="335" x2="652" y2="335" marker-end="url(#a)"/>
+  </g>
+  <g font-size="12" fill="#6a1b9a">
+    <text x="314" y="200" text-anchor="middle">video,</text>
+    <text x="314" y="230" text-anchor="middle">sound, depth</text>
+    <text x="694" y="84" text-anchor="middle">when online</text>
+    <text x="694" y="226" text-anchor="middle">voice</text>
+    <text x="694" y="326" text-anchor="middle">buttons</text>
+  </g>
+
+  <text x="20" y="420" font-size="13" fill="#888">Dashed: being added (depth sensors, motion and GPS).</text>
+  <text x="20" y="442" font-size="13" fill="#888">Everything time-critical runs on the belt unit; the cloud is used for conversation.</text>
+</svg>

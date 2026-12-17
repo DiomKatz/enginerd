@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Argus (DVision) - A Wearable Seeing Companion | Enginerd</title>
+    <meta name="description" content="Argus: a chest-worn assistant for blind and low-vision people that describes the surroundings, recognises familiar faces, reads text aloud and holds a conversation, in Greek.">
+    <script>document.documentElement.classList.add('js');</script>
+    <style>
+        :root {
+            --purple: #9C27B0;
+            --purple-light: #CE93D8;
+            --purple-dark: #6A1B9A;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, var(--purple) 0%, var(--purple-dark) 100%);
+            min-height: 100vh;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+        }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; }
+        .logo { display: flex; align-items: center; font-size: 1.8rem; font-weight: bold; color: #333; text-decoration: none; }
+        .logo-icon { font-size: 2rem; margin-right: 12px; }
+        .nav-links { display: flex; list-style: none; gap: 2rem; }
+        .nav-links a { text-decoration: none; color: #333; font-weight: 500; transition: color 0.3s ease; }
+        .nav-links a:hover { color: var(--purple); }
+        .back-btn {
+            background: var(--purple); color: white; padding: 0.6rem 1.2rem; border-radius: 8px;
+            text-decoration: none; transition: all 0.3s ease; font-weight: 500;
+        }
+        .back-btn:hover { background: var(--purple-dark); transform: translateY(-2px); }
+
+        /* Hero */
+        .hero { margin-top: 80px; padding: 4.5rem 0 4rem; text-align: center; color: white; }
+        .hero-eye { font-size: 4.5rem; margin-bottom: 0.5rem; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.25)); }
+        .hero h1 {
+            font-size: 3.5rem; margin-bottom: 0.5rem;
+            background: linear-gradient(45deg, #fff, var(--purple-light));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .hero-subtitle { font-size: 1.35rem; margin: 0 auto 1.5rem; max-width: 760px; opacity: 0.95; font-weight: 300; }
+        .status-badge {
+            display: inline-block; background: #4CAF50; color: white; padding: 0.5rem 1rem;
+            border-radius: 25px; font-size: 0.9rem; font-weight: 600; text-transform: uppercase;
+        }
+
+        /* Sections */
+        .content-section { background: white; padding: 4rem 0; }
+        .content-section.alt { background: #f8f9fa; }
+        .section-title { font-size: 2.4rem; text-align: center; margin-bottom: 1rem; color: #333; }
+        .section-lead { text-align: center; max-width: 780px; margin: 0 auto 2.5rem; color: #555; font-size: 1.1rem; }
+
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+        .feature-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #efe6f2 100%);
+            padding: 2rem; border-radius: 15px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+        .feature-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.14); }
+        .feature-icon { font-size: 2.4rem; margin-bottom: 0.5rem; }
+        .feature-card h3 { color: var(--purple-dark); margin-bottom: 0.6rem; font-size: 1.3rem; }
+        .feature-card p { color: #555; }
+        .feature-card .say { display: block; margin-top: 0.8rem; font-style: italic; color: var(--purple); }
+
+        .diagram { width: 100%; max-width: 1000px; height: auto; display: block; margin: 0 auto; }
+        .caption { text-align: center; color: #777; font-size: 0.95rem; margin-top: 1rem; }
+
+        .roadmap { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .road-card { background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); }
+        .road-card h3 { color: var(--purple-dark); margin-bottom: 1rem; font-size: 1.3rem; }
+        .road-card ul { list-style: none; }
+        .road-card li { padding: 0.35rem 0 0.35rem 1.6rem; position: relative; }
+        .road-card.done li::before { content: "✓"; position: absolute; left: 0; color: #4CAF50; font-weight: bold; }
+        .road-card.next li::before { content: "→"; position: absolute; left: 0; color: var(--purple); font-weight: bold; }
+
+        footer { background: #2a1033; color: #ddd; text-align: center; padding: 2rem 0; }
+        footer a { color: var(--purple-light); text-decoration: none; }
+
+        .js .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.5rem; }
+            .section-title { font-size: 1.9rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo"><span class="logo-icon">👁️</span>Argus</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../index.html#projects">Projects</a></li>
+                <li><a href="../index.html#developer">About</a></li>
+            </ul>
+            <a href="../index.html" class="back-btn">← Back to Enginerd</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-eye">👁️</div>
+                <h1>Argus</h1>
+                <p class="hero-subtitle">A wearable seeing companion for blind and low-vision people.
+                    It tells you what is around you, who has arrived, reads text aloud,
+                    and lets you simply ask: in your own language, hands-free.</p>
+                <span class="status-badge">Working prototype · in daily testing</span>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <h2 class="section-title">What it does</h2>
+                <p class="section-lead">A small camera on the chest, a computer on the belt, a voice in an open-ear headset
+                    and a remote in the pocket. It stays quiet until it has something worth saying.</p>
+                <div class="features-grid">
+                    <div class="feature-card fade-in">
+                        <div class="feature-icon">👀</div>
+                        <h3>Describes</h3>
+                        <p>One button tells you, instantly and without internet, what is in front of you and on each side.</p>
+                        <span class="say">"Μπροστά: άνθρωπος και καρέκλα."</span>
+                    </div>
+                    <div class="feature-card fade-in">
+                        <div class="feature-icon">🙂</div>
+                        <h3>Recognises</h3>
+                        <p>Says when someone arrives, and names family and friends it has been taught to know.</p>
+                        <span class="say">"Η Μαρία, δεξιά."</span>
+                    </div>
+                    <div class="feature-card fade-in">
+                        <div class="feature-icon">📖</div>
+                        <h3>Reads</h3>
+                        <p>Letters, medicine boxes, bills, signs: the important parts first, and how to move the page if it is cut off.</p>
+                        <span class="say">"Είναι λογαριασμός ρεύματος, 48 ευρώ…"</span>
+                    </div>
+                    <div class="feature-card fade-in">
+                        <div class="feature-icon">💬</div>
+                        <h3>Converses</h3>
+                        <p>Ask anything about a photo or the world, and keep talking. It remembers what matters to you.</p>
+                        <span class="say">"Τι χρώμα είναι το πουκάμισο;"</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section alt">
+            <div class="container">
+                <h2 class="section-title">How it fits together</h2>
+                <p class="section-lead">Sensing and everything time-critical happen on the wearer. The cloud is used only
+                    for conversation, when there is internet.</p>
+                <img class="diagram fade-in" src="figs/argus_system.svg"
+                     alt="Argus system overview: a chest pod with camera, microphone and (being added) depth and motion sensors feeds a belt unit with a small computer and AI accelerator that sees, watches, talks and remembers; it reaches a cloud AI when online, speaks through an open-ear headset, and takes commands from a pocket remote.">
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <h2 class="section-title">Two speeds of thinking</h2>
+                <p class="section-lead">What keeps you oriented must be immediate, so it runs on the device.
+                    What needs understanding can take a second, so it goes to a large language model.</p>
+                <img class="diagram fade-in" src="figs/argus_two_speeds.svg"
+                     alt="Two paths: on the device, camera frames go through the AI accelerator to instant short sentences about what is around; with cloud AI, a question, photo or page goes through speech understanding and a language model to a spoken answer, sentence by sentence.">
+            </div>
+        </section>
+
+        <section class="content-section alt">
+            <div class="container">
+                <h2 class="section-title">Design principles</h2>
+                <div class="features-grid">
+                    <div class="feature-card fade-in">
+                        <h3>Built around a real user</h3>
+                        <p>Designed with an elderly, Greek-speaking daily user: simple controls by touch, a calm voice, and a body-worn fit that suits a stooped posture.</p>
+                    </div>
+                    <div class="feature-card fade-in">
+                        <h3>Quiet by default</h3>
+                        <p>It speaks when asked or when something changes, such as a person arriving, never a running commentary. One thing is said at a time, and any button interrupts.</p>
+                    </div>
+                    <div class="feature-card fade-in">
+                        <h3>Honest, not authoritative</h3>
+                        <p>It describes; it never declares a street "safe to cross". A white cane and the user's judgement stay in charge.</p>
+                    </div>
+                    <div class="feature-card fade-in">
+                        <h3>Private</h3>
+                        <p>Known faces and personal memory stay on the device. Photos go to the cloud only when the user asks a question about them.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <h2 class="section-title">Where it is</h2>
+                <div class="roadmap">
+                    <div class="road-card done fade-in">
+                        <h3>Working today</h3>
+                        <ul>
+                            <li>Real-time object and person detection on an AI accelerator</li>
+                            <li>Face recognition of family and friends</li>
+                            <li>Spoken conversation and photo questions in Greek</li>
+                            <li>Reading text aloud</li>
+                            <li>Bluetooth remote and headset</li>
+                            <li>A setup page for helpers: start, stop, see what it sees</li>
+                        </ul>
+                    </div>
+                    <div class="road-card next fade-in">
+                        <h3>Next</h3>
+                        <ul>
+                            <li>Distances in metres from stereo cameras and a depth sensor</li>
+                            <li>Warnings for steps, kerbs and obstacles at head height</li>
+                            <li>"Where am I?" from GPS</li>
+                            <li>Core commands that work offline</li>
+                            <li>A lighter, all-day wearable power and enclosure</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Argus grew out of DVision, an earlier accessibility experiment. · <a href="../index.html">Enginerd</a></p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+            document.querySelectorAll('.fade-in').forEach(function (el) { observer.observe(el); });
+        });
+    </script>
+</body>
+</html>
